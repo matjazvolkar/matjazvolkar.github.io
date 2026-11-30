@@ -1,13 +1,13 @@
 {
- "osvezeno": "2026-11-30T09:05:03+00:00",
+ "osvezeno": "2026-11-30T10:05:03+00:00",
  "od": "2026-04-13",
  "vrednosti": {
   "ai_sdr_mail_linkedin": {
    "demos_booked": 13,
    "ae_follow_up": 9,
    "wins": 0,
-   "opens": 93,
-   "reads": 74,
+   "opens": 99,
+   "reads": 79,
    "clicks": 8
   },
   "sdr_followup_klici": {
@@ -46,8 +46,8 @@
   }
  },
  "hub": {
-  "hub_osvezen": "2026-11-30T09:00:48.843588+00:00",
-  "hub_poslanih": 312
+  "hub_osvezen": "2026-11-30T10:00:50.122634+00:00",
+  "hub_poslanih": 305
  },
  "nerazvrsceni": 0
 }
