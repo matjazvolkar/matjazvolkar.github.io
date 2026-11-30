@@ -258,7 +258,7 @@
     <a class="back" href="https://matjazvolkar.github.io/">← matjazvolkar.github.io</a>
     <h1 class="name">Hormozi Focus</h1>
     <p class="tagline">
-      Delovni dan od 7.00 do 16.00, razrezan na 36 blokov po 15 minut. Vsak dan izberi na koledarju,
+      Dan od 5.00 do 24.00, razrezan na 76 blokov po 15 minut. Vsak dan izberi na koledarju,
       zapiši, kaj si počel v posameznem bloku, izberi kategorijo in pošlji. Kar meriš, to izboljšaš.
     </p>
   </header>
@@ -268,7 +268,7 @@
     <section class="panel table-panel">
       <div class="panel-head">
         <h2>Razpored za <span class="datelabel" id="selDateLabel">-</span></h2>
-        <div class="fill-live">Zapolnjeno: <strong id="liveFilled">0</strong>/<span id="liveTotal">36</span></div>
+        <div class="fill-live">Zapolnjeno: <strong id="liveFilled">0</strong>/<span id="liveTotal">76</span></div>
       </div>
       <div class="table-scroll">
         <table id="slotsTable">
@@ -375,7 +375,6 @@
   var LS_KAMP = "hormoziFocus.kampanje.v1";
   var LS_KAT_SKRITE = "hormoziFocus.kategorije.skrite.v1";
   var LS_KAMP_SKRITE = "hormoziFocus.kampanje.skrite.v1";
-  var LS_DAYS_BACKUP = "hormoziFocus.days.v1.pred-delovnim-casom";
 
   // Kategorije. Nova kategorija = nova vrstica v tem seznamu.
   // Na strani jo lahko dodaš tudi sam: v stolpcu Kategorija izberi "+ Nova kategorija".
@@ -404,9 +403,10 @@
 
   var NOVA = "__nova__";
 
-  // Delovni čas 07:00 do 16:00. Vsak dan hrani svojo mrežo (start, n);
-  // dnevi brez te oznake so iz časa pred 5. 11. 2026, ko je stran merila 05:00 do 24:00.
-  var GRID = { start: 7 * 60, n: 36 };
+  // Mreža dneva: 05:00 do 24:00 (od 30. 11. 2026; od 5. do 30. 11. je bila 07:00 do 16:00).
+  // Vsak dan hrani svojo mrežo (start, n); dnevi brez te oznake so iz časa pred 5. 11. 2026 (05:00 do 24:00).
+  // Ob spremembi mreže stran ob nalaganju sama prestavi vse dneve, ki gredo vanjo brez izgube.
+  var GRID = { start: 5 * 60, n: 76 };
   var LEGACY_GRID = { start: 5 * 60, n: 76 };
 
   var days = loadJSON(LS_DAYS, {});
@@ -483,30 +483,34 @@
   function countFilled(rows){ return rows.filter(function(r){ return r.opis && r.opis.trim() !== ""; }).length; }
   function rowHasData(r){ return !!(r && ((r.opis && r.opis.trim() !== "") || r.ai || r.kat || r.kamp)); }
 
-  // Stari dnevi (05:00 do 24:00): če so vsi vpisi znotraj 07:00 do 16:00, jih prestavi v
-  // novo mrežo brez izgube. Dnevi z vpisom zunaj delovnega časa ostanejo v stari mreži.
-  // Pred prvo spremembo se izvirnik shrani pod LS_DAYS_BACKUP.
+  // Vsak dan, ki ni v trenutni mreži (GRID), prestavi vanjo, če gredo vsi vpisi brez izgube.
+  // Dan z vpisom zunaj trenutne mreže ostane v svoji mreži.
+  // Pred prvo spremembo v to mrežo se izvirnik shrani pod ključ s številkami mreže.
   function migrateLegacyDays(){
     var raw = null;
     try { raw = localStorage.getItem(LS_DAYS); } catch (e) {}
-    var off = (GRID.start - LEGACY_GRID.start) / 15;
     var changed = false;
     Object.keys(days).forEach(function(k){
       var e = days[k];
-      if (!e || typeof e.start === "number") return;
+      if (!e) return;
+      var g = gridOf(e);
+      if (g.start === GRID.start && g.n === GRID.n) return;
+      if ((g.start - GRID.start) % 15 !== 0) return;
+      var shift = (g.start - GRID.start) / 15;   // stari indeks i -> novi indeks i + shift
       var rows = Array.isArray(e.rows) ? e.rows : [];
-      var fits = rows.every(function(r, i){ return !rowHasData(r) || (i >= off && i < off + GRID.n); });
+      var fits = rows.every(function(r, i){ return !rowHasData(r) || (i + shift >= 0 && i + shift < GRID.n); });
       if (!fits) return;
       var nr = blankRows(GRID.n);
-      for (var j = 0; j < GRID.n; j++){
-        var src = rows[j + off];
-        if (src) nr[j] = { opis: src.opis || "", ai: !!src.ai, kat: src.kat || "", kamp: src.kamp || "" };
-      }
+      rows.forEach(function(src, i){
+        var j = i + shift;
+        if (src && j >= 0 && j < GRID.n) nr[j] = { opis: src.opis || "", ai: !!src.ai, kat: src.kat || "", kamp: src.kamp || "" };
+      });
       e.rows = nr; e.start = GRID.start; e.n = GRID.n;
       changed = true;
     });
     if (!changed) return;
-    try { if (raw && !localStorage.getItem(LS_DAYS_BACKUP)) localStorage.setItem(LS_DAYS_BACKUP, raw); } catch (e) {}
+    var backupKey = LS_DAYS + ".pred-mrezo-" + GRID.start + "-" + GRID.n;
+    try { if (raw && !localStorage.getItem(backupKey)) localStorage.setItem(backupKey, raw); } catch (e) {}
     saveJSON(LS_DAYS, days);
   }
 
@@ -879,7 +883,7 @@
       return;
     }
 
-    // Delež namesto števila blokov, ker imajo stari dnevi 76 blokov, novi 36.
+    // Delež namesto števila blokov, ker imajo lahko dnevi različno mrežo (76 ali 36 blokov).
     var totalShare = keys.reduce(function(sum, k){ return sum + countFilled(days[k].rows) / gridOf(days[k]).n; }, 0);
     var avgPct = Math.round(100 * totalShare / keys.length);
     el.statAvg.textContent = avgPct + " % (" + keys.length + " " + dayWord(keys.length) + ")";
