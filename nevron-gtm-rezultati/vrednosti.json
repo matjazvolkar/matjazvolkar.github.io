@@ -1,5 +1,5 @@
 {
- "osvezeno": "2026-12-03T09:05:03+00:00",
+ "osvezeno": "2026-12-03T10:05:03+00:00",
  "od": "2026-04-13",
  "vrednosti": {
   "ai_sdr_mail_linkedin": {
@@ -46,8 +46,8 @@
   }
  },
  "hub": {
-  "hub_osvezen": "2026-12-03T08:52:38.298970+00:00",
-  "hub_poslanih": 452
+  "hub_osvezen": "2026-12-03T09:48:34.750153+00:00",
+  "hub_poslanih": 476
  },
  "nerazvrsceni": 2
 }
