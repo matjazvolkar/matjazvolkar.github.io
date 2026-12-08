@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Poročilo o delu</title>
+<meta name="description" content="Poročilo o delu Matjaža Volkarja (Nevron) po dnevih, iz dnevnika Hormozi Focus v blokih po 15 minut.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%232F7D6E'/><text x='50' y='72' font-size='58' font-family='Georgia,serif' fill='%23FAF8F4' text-anchor='middle'>P</text></svg>">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  :root {
+    --bg: #FAF8F4; --card: #FFFFFF; --line: #E4E0D7; --line-2: #EFECE4;
+    --ink: #16191C; --ink-2: #565C60; --ink-3: #8A8F8C;
+    --accent: #2F7D6E; --accent-2: #E4F0EC; --track: #F1EEE7;
+    --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+    --sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  }
+  .k-ai-sdr { --c: #2F7D6E; }
+  .k-administracija { --c: #7A5C99; }
+  .k-hostfulness { --c: #B4641E; }
+  .k-kava { --c: #CFC9BC; }
+  .k-kosilo { --c: #CFC9BC; }
+  .k-sestanek { --c: #3B6EA8; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #10141A; --card: #151A21; --line: #262D38; --line-2: #1E242D;
+      --ink: #E9E7E2; --ink-2: #A2A8A6; --ink-3: #6D7375;
+      --accent: #5FB3A1; --accent-2: #12211E; --track: #1B2129;
+    }
+    :root:not([data-theme="light"]) .k-ai-sdr { --c: #5FB3A1; }
+    :root:not([data-theme="light"]) .k-administracija { --c: #B9A0D6; }
+    :root:not([data-theme="light"]) .k-hostfulness { --c: #E3A15F; }
+    :root:not([data-theme="light"]) .k-kava { --c: #3A414C; }
+    :root:not([data-theme="light"]) .k-kosilo { --c: #3A414C; }
+    :root:not([data-theme="light"]) .k-sestanek { --c: #86AEE0; }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10141A; --card: #151A21; --line: #262D38; --line-2: #1E242D;
+    --ink: #E9E7E2; --ink-2: #A2A8A6; --ink-3: #6D7375;
+    --accent: #5FB3A1; --accent-2: #12211E; --track: #1B2129;
+  }
+  :root[data-theme="dark"] .k-ai-sdr { --c: #5FB3A1; }
+  :root[data-theme="dark"] .k-administracija { --c: #B9A0D6; }
+  :root[data-theme="dark"] .k-hostfulness { --c: #E3A15F; }
+  :root[data-theme="dark"] .k-kava { --c: #3A414C; }
+  :root[data-theme="dark"] .k-kosilo { --c: #3A414C; }
+  :root[data-theme="dark"] .k-sestanek { --c: #86AEE0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15.5px; line-height: 1.5; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
+  a { color: var(--accent); }
+  .back { font-size: 13px; color: var(--ink-3); text-decoration: none; }
+  .back:hover { color: var(--accent); }
+  .eyebrow { margin: 28px 0 4px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 6vw, 44px); line-height: 1.1; margin: 0 0 12px; }
+  .lede { margin: 0; color: var(--ink-2); max-width: 62ch; }
+  .nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
+  .nav a { font-size: 13px; text-decoration: none; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); background: var(--card); }
+  .nav a:hover { border-color: var(--accent); color: var(--accent); }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 32px 0 14px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .tile .lbl { font-size: 12px; color: var(--ink-3); margin: 0 0 4px; }
+  .tile .val { font-family: var(--serif); font-size: 26px; font-weight: 600; margin: 0; line-height: 1.15; }
+  .tile .sub { font-size: 12.5px; color: var(--ink-2); margin: 4px 0 0; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin: 0 0 18px; }
+  .panel h2, .day h2 { font-family: var(--serif); font-weight: 600; font-size: 22px; margin: 0; }
+  .panel h2 { margin-bottom: 14px; }
+  .cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; }
+  .cols h3, .day h3 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; margin: 0 0 10px; }
+  .stack { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--track); gap: 2px; }
+  .seg { background: var(--c); }
+  .legend { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; }
+  .legend li { display: grid; grid-template-columns: 12px 1fr auto 44px; align-items: center; gap: 10px; font-size: 14px; }
+  .lg-time { font-family: var(--mono); font-size: 13px; color: var(--ink-2); text-align: right; }
+  .lg-pct { font-family: var(--mono); font-size: 12px; color: var(--ink-3); text-align: right; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); flex: none; }
+  .kp { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
+  .kp li { display: grid; grid-template-columns: minmax(0, 1fr) 90px auto; gap: 10px; align-items: center; font-size: 14px; }
+  .kp-bar { height: 8px; border-radius: 999px; background: var(--track); overflow: hidden; }
+  .kp-bar span { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+  .kp-time { font-family: var(--mono); font-size: 13px; color: var(--ink-2); text-align: right; min-width: 64px; }
+  .day { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; margin: 0 0 18px; scroll-margin-top: 16px; }
+  .day-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .day-range { margin: 0; font-family: var(--mono); font-size: 13px; color: var(--ink-3); }
+  .day-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0 18px; }
+  .day-stats div { background: var(--bg); border: 1px solid var(--line-2); border-radius: 10px; padding: 9px 12px; }
+  .day-stats dt { font-size: 12px; color: var(--ink-3); }
+  .day-stats dd { margin: 2px 0 0; font-weight: 600; font-size: 16px; }
+  .day-stats small { font-weight: 400; color: var(--ink-3); font-size: 12px; }
+  .tl { margin: 0 0 14px; }
+  .tl-track { position: relative; height: 30px; background: var(--track); border-radius: 8px; overflow: hidden; }
+  .tl-b { position: absolute; top: 0; bottom: 0; background: var(--c); border-right: 1px solid var(--card); }
+  .tl-b.ai::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--ink); opacity: .55; }
+  .tl-hours { position: relative; height: 18px; margin-top: 4px; }
+  .tl-h { position: absolute; transform: translateX(-50%); font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+  .tl-h:first-child { transform: none; }
+  .tl-h:last-child { transform: translateX(-100%); }
+  .day .stack { height: 8px; }
+  .day .legend { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); column-gap: 24px; margin-bottom: 22px; }
+  .acts { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line-2); }
+  .act { display: grid; grid-template-columns: 54px 4px 1fr; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line-2); }
+  .act-time { font-family: var(--mono); font-size: 13px; display: flex; flex-direction: column; line-height: 1.35; padding-top: 1px; }
+  .act-time .t2 { color: var(--ink-3); font-size: 12px; }
+  .act-bar { background: var(--c); border-radius: 4px; }
+  .act-opis { margin: 0 0 5px; }
+  .act-odmor .act-opis { color: var(--ink-3); }
+  .act-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line-2); color: var(--ink-2); }
+  .tag .dot { width: 8px; height: 8px; border-radius: 2px; }
+  .tag-kamp { background: var(--accent-2); border-color: transparent; color: var(--accent); }
+  .tag-ai { background: var(--ink); color: var(--bg); border-color: transparent; font-weight: 600; letter-spacing: .02em; }
+  .tag-ai-d { background: transparent; color: var(--ink); border-color: var(--ink-3); }
+  .act-dur { margin-left: auto; font-family: var(--mono); font-size: 12.5px; color: var(--ink-3); }
+  .key { font-size: 12.5px; color: var(--ink-3); margin: 8px 0 0; }
+  .key i { display: inline-block; width: 18px; height: 4px; background: var(--ink); opacity: .55; vertical-align: middle; margin-right: 6px; border-radius: 2px; }
+  footer { margin-top: 36px; font-size: 13px; color: var(--ink-3); }
+  footer p { margin: 4px 0; }
+  @media (max-width: 720px) {
+    .wrap { padding: 24px 16px 48px; }
+    .tiles, .day-stats { grid-template-columns: repeat(2, 1fr); }
+    .cols { grid-template-columns: 1fr; gap: 22px; }
+    .day { padding: 18px 16px; }
+    .panel { padding: 18px 16px; }
+    .act { grid-template-columns: 46px 4px 1fr; gap: 10px; }
+    .tl-h:nth-child(even) { visibility: hidden; }
+  }
+  @media print {
+    body { background: #fff; }
+    .nav, .back { display: none; }
+    .day, .panel, .tile { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="https://matjazvolkar.github.io/">← matjazvolkar.github.io</a>
+  <p class="eyebrow">Nevron · dnevnik dela</p>
+  <h1>Poročilo o delu</h1>
+  <p class="lede">Matjaž Volkar. Kaj sem delal po dnevih, zapisano sproti v blokih po 15 minut. Obdobje: 3. 12. 2026 do 4. 12. 2026 (2 dneva).</p>
+  <nav class="nav" aria-label="Dnevi"><a href="#d-2026-12-04">pet 4. 12.</a><a href="#d-2026-12-03">čet 3. 12.</a></nav>
+
+  <section class="tiles" aria-label="Povzetek obdobja">
+    <div class="tile"><p class="lbl">Delo skupaj</p><p class="val">7 h 30 min</p><p class="sub">brez odmorov, 2 dneva</p></div>
+    <div class="tile"><p class="lbl">Največ časa</p><p class="val">AI SDR</p><p class="sub">3 h 45 min, 50 % dela</p></div>
+    <div class="tile"><p class="lbl">Sestanki</p><p class="val">1 h 45 min</p><p class="sub">23 % dela</p></div>
+    <div class="tile"><p class="lbl">Z AI</p><p class="val">47 %</p><p class="sub">3 h 30 min dela s pomočjo AI</p></div>
+  </section>
+
+  <section class="panel">
+    <h2>Obdobje v enem pogledu</h2>
+    <div class="cols">
+      <div>
+        <h3>Po kategorijah</h3>
+        <div class="stack" role="img" aria-label="Razdelitev časa po kategorijah"><span class="seg k-ai-sdr" style="width:41.667%" title="AI SDR: 3 h 45 min"></span><span class="seg k-sestanek" style="width:19.444%" title="Sestanek: 1 h 45 min"></span><span class="seg k-hostfulness" style="width:19.444%" title="Hostfulness: 1 h 45 min"></span><span class="seg k-administracija" style="width:2.778%" title="Administracija: 15 min"></span><span class="seg k-kosilo" style="width:8.333%" title="Kosilo: 45 min"></span><span class="seg k-kava" style="width:8.333%" title="Kava: 45 min"></span></div>
+        <ul class="legend"><li><span class="dot k-ai-sdr"></span><span class="lg-name">AI SDR</span><span class="lg-time">3 h 45 min</span><span class="lg-pct">50 %</span></li><li><span class="dot k-sestanek"></span><span class="lg-name">Sestanek</span><span class="lg-time">1 h 45 min</span><span class="lg-pct">23 %</span></li><li><span class="dot k-hostfulness"></span><span class="lg-name">Hostfulness</span><span class="lg-time">1 h 45 min</span><span class="lg-pct">23 %</span></li><li><span class="dot k-administracija"></span><span class="lg-name">Administracija</span><span class="lg-time">15 min</span><span class="lg-pct">3 %</span></li><li><span class="dot k-kosilo"></span><span class="lg-name">Kosilo</span><span class="lg-time">45 min</span></li><li><span class="dot k-kava"></span><span class="lg-name">Kava</span><span class="lg-time">45 min</span></li></ul>
+      </div>
+      <div>
+        <h3>Po kampanjah</h3>
+        <ul class="kp"><li><span class="kp-name">Custom Scrape Slovenija</span><span class="kp-bar"><span style="width:100.0%"></span></span><span class="kp-time">45 min</span></li><li><span class="kp-name">Custom Scrape Hrvaška</span><span class="kp-bar"><span style="width:100.0%"></span></span><span class="kp-time">45 min</span></li><li><span class="kp-name">General Scrape UAE</span><span class="kp-bar"><span style="width:66.7%"></span></span><span class="kp-time">30 min</span></li><li><span class="kp-name">Custom Scrape UAE</span><span class="kp-bar"><span style="width:66.7%"></span></span><span class="kp-time">30 min</span></li></ul>
+      </div>
+    </div>
+  </section>
+
+    <article class="day" id="d-2026-12-04">
+      <header class="day-head">
+        <h2>Petek, 4. 12. 2026</h2>
+        <p class="day-range">12:15 do 15:00</p>
+      </header>
+      <dl class="day-stats">
+        <div><dt>Delo</dt><dd>2 h 45 min</dd></div>
+        <div><dt>Sestanki</dt><dd>1 h</dd></div>
+        <div><dt>Odmori</dt><dd>brez</dd></div>
+        <div><dt>Z AI</dt><dd>36 %<small> dela</small></dd></div>
+      </dl>
+      <div class="tl" role="img" aria-label="Časovnica dneva od 8. do 15. ure"><div class="tl-track"><span class="tl-b k-ai-sdr" style="left:60.714%;width:3.571%" title="12:15 Custom Scrape Hrvaška: Inbound komunikacija"></span><span class="tl-b k-ai-sdr" style="left:64.286%;width:3.571%" title="12:30 Custom Scrape Slovenija: Inbound komunikacija"></span><span class="tl-b k-sestanek" style="left:67.857%;width:3.571%" title="12:45 Pogovor z Rokom v sobi"></span><span class="tl-b k-sestanek" style="left:71.429%;width:3.571%" title="13:00 Pogovor z Rokom v sobi"></span><span class="tl-b k-sestanek" style="left:75.000%;width:3.571%" title="13:15 Pogovor z Rokom v sobi"></span><span class="tl-b k-sestanek" style="left:78.571%;width:3.571%" title="13:30 Pogovor z Rokom v sobi"></span><span class="tl-b k-ai-sdr ai" style="left:82.143%;width:3.571%" title="13:45 Custom Scrape Slovenija: priprava odgovorov in pošiljanje"></span><span class="tl-b k-ai-sdr" style="left:85.714%;width:3.571%" title="14:00 Custom Scrape Hrvaška: priprava odgovorov in pošiljanje"></span><span class="tl-b k-hostfulness ai" style="left:89.286%;width:3.571%" title="14:15 Oglasi Instagram"></span><span class="tl-b k-hostfulness ai" style="left:92.857%;width:3.571%" title="14:30 Oglasi Instagram"></span><span class="tl-b k-hostfulness ai" style="left:96.429%;width:3.571%" title="14:45 Oglasi Instagram"></span></div><div class="tl-hours"><span class="tl-h" style="left:0.000%">8</span><span class="tl-h" style="left:14.286%">9</span><span class="tl-h" style="left:28.571%">10</span><span class="tl-h" style="left:42.857%">11</span><span class="tl-h" style="left:57.143%">12</span><span class="tl-h" style="left:71.429%">13</span><span class="tl-h" style="left:85.714%">14</span><span class="tl-h" style="left:100.000%">15</span></div></div>
+      <div class="stack" role="img" aria-label="Razdelitev časa po kategorijah"><span class="seg k-ai-sdr" style="width:36.364%" title="AI SDR: 1 h"></span><span class="seg k-sestanek" style="width:36.364%" title="Sestanek: 1 h"></span><span class="seg k-hostfulness" style="width:27.273%" title="Hostfulness: 45 min"></span></div>
+      <ul class="legend"><li><span class="dot k-ai-sdr"></span><span class="lg-name">AI SDR</span><span class="lg-time">1 h</span><span class="lg-pct">36 %</span></li><li><span class="dot k-sestanek"></span><span class="lg-name">Sestanek</span><span class="lg-time">1 h</span><span class="lg-pct">36 %</span></li><li><span class="dot k-hostfulness"></span><span class="lg-name">Hostfulness</span><span class="lg-time">45 min</span><span class="lg-pct">27 %</span></li></ul>
+      <h3>Kaj sem delal</h3>
+      <ol class="acts"><li class="act"><div class="act-time"><span class="t">12:15</span><span class="t2">12:30</span></div><div class="act-bar k-ai-sdr"></div><div class="act-body"><p class="act-opis">Custom Scrape Hrvaška: Inbound komunikacija</p><p class="act-meta"><span class="tag tag-kat"><span class="dot k-ai-sdr"></span>AI SDR</span><span class="tag tag-kamp">Custom Scrape Hrvaška</span><span class="act-dur">15 min</span></p></div></li><li class="act"><div class="act-time"><span class="t">12:30</span><span class="t2">12:45</span></div><div class="act-bar k-ai-sdr"></div><div class="act-body"><p class="act-opis">Custom Scrape Slovenija: Inbound komunikacija</p><p class="act-meta"><span class="tag tag-kat"><span class="dot k-ai-sdr"></span>AI SDR</span><span class="tag tag-kamp">Custom Scrape Slovenija</span><span class="act-dur">15 min</span></p></div></li><li class="act"><div class="act-time"><span class="t">12:45</span><span class="t2">13:45</span></div><div class="act-bar k-sestanek"></div><div class="act-body"><p class="act-opis">Pogovor z Rokom v sobi</p><p class="act-meta"><span class="tag tag-kat"><span class="dot k-sestanek"></span>Sestanek</span><span class="act-dur">1 h</span></p></div></li><li class="act"><div class="act-time"><span class="t">13:45</span><span class="t2">14:00</span></div><div class="act-bar k-ai-sdr"></div><div class="act-body"><p class="act-opis">Custom Scrape Slovenija: priprava odgovorov in pošiljanje</p><p class="act-meta"><span class="tag tag-kat"><span class="dot k-ai-sdr"></span>AI SDR</span><span class="tag tag-kamp">Custom Scrape Slovenija</span><span class="tag tag-ai">z AI</span><span class="act-dur">15 min</span></p></div></li><li class="act"><div class="act-time"><span class="t">14:00</span><span class="t2">14:15</span></div><div class="act-bar k-ai-sdr"></div><div class="act-body"><p class="act-opis">Custom Scrape Hrvaška: priprava odgovorov in pošiljanje</p><p class="act-meta"><span class="tag tag-kat"><span class="dot k-ai-sdr"></span>AI SDR</span><span class="tag tag-kamp">Custom Scrape Hrvaška</span><span class="act-dur">15 min</span></p></div></li><li class="act"><div class="act-time"><span class="t">14:15</span><span class="t2">15:00</span></div><div class="act-bar k-hostfulness"></div><div class="act-body"><p class="act-opis">Oglasi Instagram</p><p class="act-meta"><span class="tag tag-kat"><span class="dot k-hostfulness"></span>Hostfulness</span><span class="tag tag-ai">z AI</span><span class="act-dur">45 min</span></p></div></li></ol>
+    </article>
+    <article class="day" id="d-2026-12-03">
+      <header class="day-head">
+        <h2>Četrtek, 3. 12. 2026</h2>
+        <p class="day-range">08:45 do 15:00</p>
+      </header>
+      <dl class="day-stats">
+        <div><dt>Delo</dt><dd>4 h 45 min</dd></div>
+        <div><dt>Sestanki</dt><dd>45 min</dd></div>
+        <div><dt>Odmori</dt><dd>1 h 30 min</dd></div>
+        <div><dt>Z AI</dt><dd>53 %<small> dela</small></dd></div>
+      </dl>
+      <div class="tl" role="img" aria-label="Časovnica dneva od 8. do 15. ure"><div class="tl-track"><span class="tl-b k-administracija" style="left:10.714%;width:3.571%" title="08:45 Pregled mailov, sporočil, notification za dva dni nazaj, pošiljanje računov ..."></span><span class="tl-b k-ai-sdr ai" style="left:14.286%;width:3.571%" title="09:00 Custom Scrape Slovenija: Popravki današnjega runa"></span><span class="tl-b k-ai-sdr ai" style="left:17.857%;width:3.571%" title="09:15 Custom Scrape Hrvaška: Preverba copyja in popravki"></span><span class="tl-b k-ai-sdr ai" style="left:21.429%;width:3.571%" title="09:30 General Scrape UAE: 16 missing hotelov in ostale potrditve za 8.12."></span><span class="tl-b k-ai-sdr" style="left:25.000%;width:3.571%" title="09:45 Custom Scrape UAE: Priprava tokenov in variabel in check copy-jev"></span><span class="tl-b k-ai-sdr ai" style="left:28.571%;width:3.571%" title="10:00 Selitev alarmov notificationov in ostalih sporočil iz AI SDR sistema iz maila na Slack"></span><span class="tl-b k-sestanek" style="left:32.143%;width:3.571%" title="10:15 Pogovor v pisarni z Rokom"></span><span class="tl-b k-sestanek" style="left:35.714%;width:3.571%" title="10:30 Pogovor v pisarni z Rokom"></span><span class="tl-b k-sestanek" style="left:39.286%;width:3.571%" title="10:45 Pogovor v pisarni z Amadejem"></span><span class="tl-b k-ai-sdr ai" style="left:42.857%;width:3.571%" title="11:00 Custom Scrape UAE: Priprava kampanje za 8.12"></span><span class="tl-b k-ai-sdr ai" style="left:46.429%;width:3.571%" title="11:15 General Scrape UAE: Priprava kampanje za 8.12."></span><span class="tl-b k-ai-sdr ai" style="left:50.000%;width:3.571%" title="11:30 Nastavitev Slacka za alarme API povezava"></span><span class="tl-b k-hostfulness ai" style="left:53.571%;width:3.571%" title="11:45 Fizični pregled shortsov za E18"></span><span class="tl-b k-kosilo" style="left:57.143%;width:3.571%" title="12:00 Kosilo"></span><span class="tl-b k-kosilo" style="left:60.714%;width:3.571%" title="12:15 Kosilo"></span><span class="tl-b k-kosilo" style="left:64.286%;width:3.571%" title="12:30 Kosilo"></span><span class="tl-b k-kava" style="left:67.857%;width:3.571%" title="12:45 Kava"></span><span class="tl-b k-kava" style="left:71.429%;width:3.571%" title="13:00 Kava"></span><span class="tl-b k-kava" style="left:75.000%;width:3.571%" title="13:15 Kava"></span><span class="tl-b k-hostfulness" style="left:78.571%;width:3.571%" title="13:30 Pošiljanje Urošu Petrcu shortse"></span><span class="tl-b k-hostfulness" style="left:82.143%;width:3.571%" title="13:45 Hostfulness shortsi plan in copy check za naslednji teden"></span><span class="tl-b k-hostfulness ai" style="left:85.714%;width:3.571%" title="14:00 Hostfulness shortsi plan za naslednji teden"></span><span class="tl-b k-ai-sdr ai" style="left:89.286%;width:3.571%" title="14:15 Inbound komunikacija in odgovori"></span><span class="tl-b k-ai-sdr" style="left:92.857%;width:3.571%" title="14:30 Inbound komunikacija in odgovori"></span><span class="tl-b k-ai-sdr" style="left:96.429%;width:3.571%" title="14:45 Inbound komunikacija in odgovori"></span></div><div class="tl-hours"><span class="tl-h" style="left:0.000%">8</span><span class="tl-h" style="left:14.286%">9</span><span class="tl-h" style="left:28.571%">10</span><span class="tl-h" style="left:42.857%">11</span><span class="tl-h" style="left:57.143%">12</span><span class="tl-h" style="left:71.429%">13</span><span class="tl-h" style="left:85.714%">14</span><span class="tl-h" style="left:100.000%">15</span></div></div>
+      <div class="stack" role="img" aria-label="Razdelitev časa po kategorijah"><span class="seg k-ai-sdr" style="width:44.000%" title="AI SDR: 2 h 45 min"></span><span class="seg k-hostfulness" style="width:16.000%" title="Hostfulness: 1 h"></span><span class="seg k-sestanek" style="width:12.000%" title="Sestanek: 45 min"></span><span class="seg k-administracija" style="width:4.000%" title="Administracija: 15 min"></span><span class="seg k-kosilo" style="width:12.000%" title="Kosilo: 45 min"></span><span class="seg k-kava" style="width:12.000%" title="Kava: 45 min"></span></div>
+      <ul class="legend"><li><span class="dot k-ai-sdr"></span><span class="lg-name">AI SDR</span><span class="lg-time">2 h 45 min</span><span class="lg-pct">58 %</span></li><li><span class="dot k-hostfulness"></span><span class="lg-name">Hostfulness</span><span class="lg-time">1 h</span><span class="lg-pct">21 %</span></li><li><span class="dot k-sestanek"></span><span class="lg-name">Sestanek</span><span class="lg-time">45 min</span><span class="lg-pct">16 %</span></li><li><span class="dot k-administracija"></span><span class="lg-name">Administracija</span><span class="lg-time">15 min</span><span class="lg-pct">5 %</span></li><li><span class="dot k-kosilo"></span><span class="lg-name">Kosilo</span><span class="lg-time">45 min</span></li><li><span class="dot k-kava"></span><span class="lg-name">Kava</span><span class="lg-time">45 min</span></li></ul>
+      <h3>Kaj sem delal</h3>
+      <ol class="acts"><li class="act"><div class="act-time"><span class="t">08:45</span><span class="t2">09:00</span></div><div class="act-bar k-administracija"></div><div class="act-body"><p class="act-opis">Pregled mailov, sporočil, notification za dva dni nazaj, pošiljanje računov ...</p><p class="act-meta"><span class="tag tag-kat"><span class="dot k-administracija"></span>Administracija</span><span class="act-dur">15 min</span></p></div></li><li class="act"><div class="act-time"><span class="t">09:00</span><span class="t2">09:15</span></div><div class="act-bar k-ai-sdr"></div><div class="act-body"><p class="act-opis">Custom Scrape Slovenija: Popravki današnjega runa</p><p class="act-meta"><span class="tag tag-kat"><span class="dot k-ai-sdr"></span>AI SDR</span><span class="tag tag-kamp">Custom Scrape Slovenija</span><span class="tag tag-ai">z AI</span><span class="act-dur">15 min</span></p></div></li><li class="act"><div class="act-time"><span class="t">09:15</span><span class="t2">09:30</span></div><div class="act-bar k-ai-sdr"></div><div class="act-body"><p class="act-opis">Custom Scrape Hrvaška: Preverba copyja in popravki</p><p class="act-meta"><span class="tag tag-kat"><span class="dot k-ai-sdr"></span>AI SDR</span><span class="tag tag-kamp">Custom Scrape Hrvaška</span><span class="tag tag-ai">z AI</span><span class="act-dur">15 min</span></p></div></li><li class="act"><div class="act-time"><span class="t">09:30</span><span class="t2">09:45</span></div><div class="act-bar k-ai-sdr"></div><div class="act-body"><p class="act-opis">General Scrape UAE: 16 missing hotelov in ostale potrditve za 8.12.</p><p class="act-meta"><span class="tag tag-kat"><span class="dot k-ai-sdr"></span>AI SDR</span><span class="tag tag-kamp">General Scrape UAE</span><span class="tag tag-ai">z AI</span><span class="act-dur">15 min</span></p></div></li><li class="act"><div class="act-time"><span class="t">09:45</span><span class="t2">10:00</span></div><div class="act-bar k-ai-sdr"></div><div class="act-body"><p class="act-opis">Custom Scrape UAE: Priprava tokenov in variabel in check copy-jev</p><p class="act-meta"><span class="tag tag-kat"><span class="dot k-ai-sdr"></span>AI SDR</span><span class="tag tag-kamp">Custom Scrape UAE</span><span class="act-dur">15 min</span></p></div></li><li class="act"><div class="act-time"><span class="t">10:00</span><span class="t2">10:15</span></div><div class="act-bar k-ai-sdr"></div><div class="act-body"><p class="act-opis">Selitev alarmov notificationov in ostalih sporočil iz AI SDR sistema iz maila na Slack</p><p class="act-meta"><span class="tag tag-kat"><span class="dot k-ai-sdr"></span>AI SDR</span><span class="tag tag-ai">z AI</span><span class="act-dur">15 min</span></p></div></li><li class="act"><div class="act-time"><span class="t">10:15</span><span class="t2">10:45</span></div><div class="act-bar k-sestanek"></div><div class="act-body"><p class="act-opis">Pogovor v pisarni z Rokom</p><p class="act-meta"><span class="tag tag-kat"><span class="dot k-sestanek"></span>Sestanek</span><span class="act-dur">30 min</span></p></div></li><li class="act"><div class="act-time"><span class="t">10:45</span><span class="t2">11:00</span></div><div class="act-bar k-sestanek"></div><div class="act-body"><p class="act-opis">Pogovor v pisarni z Amadejem</p><p class="act-meta"><span class="tag tag-kat"><span class="dot k-sestanek"></span>Sestanek</span><span class="act-dur">15 min</span></p></div></li><li class="act"><div class="act-time"><span class="t">11:00</span><span class="t2">11:15</span></div><div class="act-bar k-ai-sdr"></div><div class="act-body"><p class="act-opis">Custom Scrape UAE: Priprava kampanje za 8.12</p><p class="act-meta"><span class="tag tag-kat"><span class="dot k-ai-sdr"></span>AI SDR</span><span class="tag tag-kamp">Custom Scrape UAE</span><span class="tag tag-ai">z AI</span><span class="act-dur">15 min</span></p></div></li><li class="act"><div class="act-time"><span class="t">11:15</span><span class="t2">11:30</span></div><div class="act-bar k-ai-sdr"></div><div class="act-body"><p class="act-opis">General Scrape UAE: Priprava kampanje za 8.12.</p><p class="act-meta"><span class="tag tag-kat"><span class="dot k-ai-sdr"></span>AI SDR</span><span class="tag tag-kamp">General Scrape UAE</span><span class="tag tag-ai">z AI</span><span class="act-dur">15 min</span></p></div></li><li class="act"><div class="act-time"><span class="t">11:30</span><span class="t2">11:45</span></div><div class="act-bar k-ai-sdr"></div><div class="act-body"><p class="act-opis">Nastavitev Slacka za alarme API povezava</p><p class="act-meta"><span class="tag tag-kat"><span class="dot k-ai-sdr"></span>AI SDR</span><span class="tag tag-ai">z AI</span><span class="act-dur">15 min</span></p></div></li><li class="act"><div class="act-time"><span class="t">11:45</span><span class="t2">12:00</span></div><div class="act-bar k-hostfulness"></div><div class="act-body"><p class="act-opis">Fizični pregled shortsov za E18</p><p class="act-meta"><span class="tag tag-kat"><span class="dot k-hostfulness"></span>Hostfulness</span><span class="tag tag-ai">z AI</span><span class="act-dur">15 min</span></p></div></li><li class="act act-odmor"><div class="act-time"><span class="t">12:00</span><span class="t2">12:45</span></div><div class="act-bar k-kosilo"></div><div class="act-body"><p class="act-opis">Kosilo</p><p class="act-meta"><span class="tag tag-kat"><span class="dot k-kosilo"></span>Kosilo</span><span class="act-dur">45 min</span></p></div></li><li class="act act-odmor"><div class="act-time"><span class="t">12:45</span><span class="t2">13:30</span></div><div class="act-bar k-kava"></div><div class="act-body"><p class="act-opis">Kava</p><p class="act-meta"><span class="tag tag-kat"><span class="dot k-kava"></span>Kava</span><span class="act-dur">45 min</span></p></div></li><li class="act"><div class="act-time"><span class="t">13:30</span><span class="t2">13:45</span></div><div class="act-bar k-hostfulness"></div><div class="act-body"><p class="act-opis">Pošiljanje Urošu Petrcu shortse</p><p class="act-meta"><span class="tag tag-kat"><span class="dot k-hostfulness"></span>Hostfulness</span><span class="act-dur">15 min</span></p></div></li><li class="act"><div class="act-time"><span class="t">13:45</span><span class="t2">14:00</span></div><div class="act-bar k-hostfulness"></div><div class="act-body"><p class="act-opis">Hostfulness shortsi plan in copy check za naslednji teden</p><p class="act-meta"><span class="tag tag-kat"><span class="dot k-hostfulness"></span>Hostfulness</span><span class="act-dur">15 min</span></p></div></li><li class="act"><div class="act-time"><span class="t">14:00</span><span class="t2">14:15</span></div><div class="act-bar k-hostfulness"></div><div class="act-body"><p class="act-opis">Hostfulness shortsi plan za naslednji teden</p><p class="act-meta"><span class="tag tag-kat"><span class="dot k-hostfulness"></span>Hostfulness</span><span class="tag tag-ai">z AI</span><span class="act-dur">15 min</span></p></div></li><li class="act"><div class="act-time"><span class="t">14:15</span><span class="t2">15:00</span></div><div class="act-bar k-ai-sdr"></div><div class="act-body"><p class="act-opis">Inbound komunikacija in odgovori</p><p class="act-meta"><span class="tag tag-kat"><span class="dot k-ai-sdr"></span>AI SDR</span><span class="tag tag-ai tag-ai-d">delno z AI</span><span class="act-dur">45 min</span></p></div></li></ol>
+    </article>
+  <p class="key"><i></i>Temna črta pod blokom na časovnici pomeni delo s pomočjo AI. Prikazan je samo zabeležen čas.</p>
+
+  <footer>
+    <p>Vir: dnevnik Hormozi Focus. Dan pride v poročilo, ko je v dnevniku poslan.</p>
+    <p>Posodobljeno 8. 12. 2026 ob 18:36.</p>
+  </footer>
+</div>
+</body>
+</html>
