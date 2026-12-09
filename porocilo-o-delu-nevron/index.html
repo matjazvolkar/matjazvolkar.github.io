@@ -344,7 +344,7 @@
 
   <footer>
     <p>Vir: dnevnik Hormozi Focus. V poročilu so poslani dnevi od 1. 12. 2026 naprej, brez tekočega dne.</p>
-    <p>Posodobljeno 9. 12. 2026 ob 13:30.</p>
+    <p>Posodobljeno 9. 12. 2026 ob 13:33.</p>
   </footer>
 </div>
 <script id="podatki" type="application/json">{"dnevi": [{"d": "2026-12-01", "delo": 42, "odmor": 0, "ai": 0, "ses": 0, "kat": {"Dogodki": 42}, "kamp": {}}, {"d": "2026-12-02", "delo": 59, "odmor": 0, "ai": 0, "ses": 0, "kat": {"Dogodki": 59}, "kamp": {}}, {"d": "2026-12-03", "delo": 35, "odmor": 6, "ai": 16, "ses": 3, "kat": {"Administracija": 1, "AI SDR": 25, "Sestanek": 3, "Hostfulness": 6, "Kosilo": 3, "Kava": 3}, "kamp": {"Custom Scrape Slovenija": 1, "Custom Scrape Hrvaška": 14, "General Scrape UAE": 2, "Custom Scrape UAE": 2}}, {"d": "2026-12-04", "delo": 25, "odmor": 0, "ai": 11, "ses": 4, "kat": {"AI SDR": 10, "Sestanek": 4, "Hostfulness": 7, "Marketing": 2, "AI Content": 2}, "kamp": {"Custom Scrape Hrvaška": 5, "Custom Scrape Slovenija": 2}}, {"d": "2026-12-07", "delo": 35, "odmor": 9, "ai": 17, "ses": 8, "kat": {"AI SDR": 17, "Nepredvideno": 1, "Kava": 7, "Administracija": 3, "Kosilo": 2, "Sestanek": 8, "Planiranje outreach kampanj": 4, "Hostfulness": 2}, "kamp": {"General Scrape UAE": 3, "Custom Scrape UAE": 2, "Custom Scrape Hrvaška": 2, "Custom Scrape Slovenija": 1}}, {"d": "2026-12-08", "delo": 31, "odmor": 4, "ai": 11, "ses": 0, "kat": {"AI SDR": 26, "Kosilo": 2, "Planiranje outreach kampanj": 2, "Kava": 2, "Administracija": 1, "Hostfulness": 2}, "kamp": {"Custom Scrape Hrvaška": 2, "General Scrape UAE": 6, "Custom Scrape Slovenija": 3, "Custom Scrape UAE": 8}}], "kat": [["AI SDR", "ai-sdr", false], ["Hostfulness", "hostfulness", false], ["Sestanek", "sestanek", false], ["Dogodki", "dogodki", false], ["Marketing", "marketing", false], ["Planiranje outreach kampanj", "planiranje-outreach-kampanj", false], ["Administracija", "administracija", false], ["AI Content", "ai-content", false], ["Nepredvideno", "nepredvideno", false], ["Kava", "kava", true], ["Kosilo", "kosilo", true]]}</script>
@@ -493,7 +493,13 @@
     videnCip();
   }
   function zapisi() {
-    try { history.replaceState(null, "", "#od=" + st.od + "&do=" + st.do + "&dan=" + st.dan); } catch (e) {}
+    // privzeto (od prvega do zadnjega dne, zadnji dan izbran) ne gre v naslov, da nov dan po osvezitvi ni odrezan
+    var h = [];
+    if (st.od !== MIN) h.push("od=" + st.od);
+    if (st.do !== MAX) h.push("do=" + st.do);
+    var sel = izbrani();
+    if (sel.length && st.dan !== sel[sel.length - 1].d) h.push("dan=" + st.dan);
+    try { history.replaceState(null, "", location.pathname + location.search + (h.length ? "#" + h.join("&") : "")); } catch (e) {}
   }
   function izberi(d, fokus) {
     st.dan = d;
