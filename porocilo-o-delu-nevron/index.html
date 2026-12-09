@@ -126,6 +126,8 @@
   .sw-days::-webkit-scrollbar { display: none; }
   .chip { font: inherit; flex: none; display: flex; flex-direction: column; align-items: center; min-width: 76px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink-2); cursor: pointer; line-height: 1.25; }
   .chip:hover { border-color: var(--accent); }
+  .chip-izven:not([aria-selected="true"]) { opacity: .55; border-style: dashed; }
+  .sw-sep { flex: none; width: 1px; align-self: stretch; margin: 4px 4px; background: var(--line); }
   .chip-dn { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); }
   .chip-d { font-weight: 600; font-size: 15px; color: var(--ink); }
   .chip-t { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); }
@@ -139,8 +141,8 @@
   .day-t { font-family: var(--serif); font-weight: 600; font-size: 22px; margin: 0; }
   .day-range { margin: 0; font-family: var(--mono); font-size: 13px; color: var(--ink-3); }
   .day-stats { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; margin: 18px 0 20px; }
-  .day-stats div { background: var(--bg); border: 1px solid var(--line-2); border-radius: 10px; padding: 9px 10px 10px; min-width: 0; }
-  .day-stats dt { font-size: 11px; line-height: 1.3; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .day-stats div { background: var(--bg); border: 1px solid var(--line-2); border-radius: 10px; padding: 9px 10px 10px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .day-stats dt { font-size: 11px; line-height: 1.3; color: var(--ink-3); }
   .day-stats dd { margin: 4px 0 0; font-weight: 600; font-size: 13.5px; line-height: 1.25; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .day-stats small { font-weight: 400; color: var(--ink-3); font-size: 11px; }
   .day-stats .st-cas, .day-stats .st-delo { border-color: var(--line); }
@@ -240,7 +242,7 @@
     <h2 class="sec-h" id="dnevi-h">Po dnevih</h2>
     <div class="switch" id="switch">
       <button type="button" class="sw-arrow" id="sw-prev" aria-label="Prejšnji dan">‹</button>
-      <div class="sw-days" id="sw-days" role="tablist" aria-label="Dnevi v izbranem obdobju"></div>
+      <div class="sw-days" id="sw-days" role="tablist" aria-label="Vsi dnevi v poročilu; dnevi zunaj izbranega obdobja so bledejši"></div>
       <button type="button" class="sw-arrow" id="sw-next" aria-label="Naslednji dan">›</button>
     </div>
 
@@ -254,7 +256,7 @@
         <div><dt>Vožnja</dt><dd>brez</dd></div>
         <div><dt>Prisotnost</dt><dd>10 h 30 min</dd></div>
         <div class="st-delo"><dt>Delo</dt><dd>10 h 30 min</dd></div>
-        <div><dt>Sestanki</dt><dd>brez</dd></div>
+        <div><dt>Od tega sestanki</dt><dd>brez</dd></div>
         <div><dt>Kosilo</dt><dd>brez</dd></div>
         <div><dt>Kava</dt><dd>brez</dd></div>
         <div><dt>Z AI</dt><dd>0 %<small> dela</small></dd></div>
@@ -276,7 +278,7 @@
         <div><dt>Vožnja</dt><dd>brez</dd></div>
         <div><dt>Prisotnost</dt><dd>14 h 45 min</dd></div>
         <div class="st-delo"><dt>Delo</dt><dd>14 h 45 min</dd></div>
-        <div><dt>Sestanki</dt><dd>brez</dd></div>
+        <div><dt>Od tega sestanki</dt><dd>brez</dd></div>
         <div><dt>Kosilo</dt><dd>brez</dd></div>
         <div><dt>Kava</dt><dd>brez</dd></div>
         <div><dt>Z AI</dt><dd>0 %<small> dela</small></dd></div>
@@ -298,7 +300,7 @@
         <div><dt>Vožnja</dt><dd>1 h</dd></div>
         <div><dt>Prisotnost</dt><dd>10 h 15 min</dd></div>
         <div class="st-delo"><dt>Delo</dt><dd>8 h 45 min</dd></div>
-        <div><dt>Sestanki</dt><dd>45 min</dd></div>
+        <div><dt>Od tega sestanki</dt><dd>45 min</dd></div>
         <div><dt>Kosilo</dt><dd>45 min</dd></div>
         <div><dt>Kava</dt><dd>45 min</dd></div>
         <div><dt>Z AI</dt><dd>46 %<small> dela</small></dd></div>
@@ -320,7 +322,7 @@
         <div><dt>Vožnja</dt><dd>1 h</dd></div>
         <div><dt>Prisotnost</dt><dd>6 h 15 min</dd></div>
         <div class="st-delo"><dt>Delo</dt><dd>6 h 15 min</dd></div>
-        <div><dt>Sestanki</dt><dd>1 h</dd></div>
+        <div><dt>Od tega sestanki</dt><dd>1 h</dd></div>
         <div><dt>Kosilo</dt><dd>brez</dd></div>
         <div><dt>Kava</dt><dd>brez</dd></div>
         <div><dt>Z AI</dt><dd>44 %<small> dela</small></dd></div>
@@ -342,7 +344,7 @@
         <div><dt>Vožnja</dt><dd>1 h</dd></div>
         <div><dt>Prisotnost</dt><dd>11 h</dd></div>
         <div class="st-delo"><dt>Delo</dt><dd>8 h 45 min</dd></div>
-        <div><dt>Sestanki</dt><dd>2 h</dd></div>
+        <div><dt>Od tega sestanki</dt><dd>2 h</dd></div>
         <div><dt>Kosilo</dt><dd>30 min</dd></div>
         <div><dt>Kava</dt><dd>1 h 45 min</dd></div>
         <div><dt>Z AI</dt><dd>49 %<small> dela</small></dd></div>
@@ -364,7 +366,7 @@
         <div><dt>Vožnja</dt><dd>1 h</dd></div>
         <div><dt>Prisotnost</dt><dd>8 h 45 min</dd></div>
         <div class="st-delo"><dt>Delo</dt><dd>7 h 45 min</dd></div>
-        <div><dt>Sestanki</dt><dd>brez</dd></div>
+        <div><dt>Od tega sestanki</dt><dd>brez</dd></div>
         <div><dt>Kosilo</dt><dd>30 min</dd></div>
         <div><dt>Kava</dt><dd>30 min</dd></div>
         <div><dt>Z AI</dt><dd>35 %<small> dela</small></dd></div>
@@ -386,7 +388,7 @@
         <div><dt>Vožnja</dt><dd>1 h</dd></div>
         <div><dt>Prisotnost</dt><dd>11 h</dd></div>
         <div class="st-delo"><dt>Delo</dt><dd>9 h 45 min</dd></div>
-        <div><dt>Sestanki</dt><dd>brez</dd></div>
+        <div><dt>Od tega sestanki</dt><dd>brez</dd></div>
         <div><dt>Kosilo</dt><dd>30 min</dd></div>
         <div><dt>Kava</dt><dd>45 min</dd></div>
         <div><dt>Z AI</dt><dd>46 %<small> dela</small></dd></div>
@@ -402,8 +404,8 @@
 
   <footer>
     <p>Vir: dnevnik Hormozi Focus. V poročilu so dnevi od 1. 12. 2026 naprej; dan pride v poročilo, ko je v dnevniku poslan.</p>
-    <p>Čas Nevron je ves zabeležen čas, vožnja in prisotnost skupaj. Prisotnost je čas brez vožnje. Delo je prisotnost brez kosila in kave; sestanki so del dela. Delež z AI je del dela.</p>
-    <p>Posodobljeno 9. 12. 2026 ob 21:53.</p>
+    <p>Čas Nevron je ves zabeležen čas, vožnja in prisotnost skupaj. Prisotnost je čas brez vožnje. Delo je prisotnost brez kosila in kave; od tega sestanki so del dela. Delež z AI je del dela.</p>
+    <p>Posodobljeno 9. 12. 2026 ob 22:20.</p>
   </footer>
 </div>
 <script id="podatki" type="application/json">{"dnevi": [{"d": "2026-12-01", "delo": 42, "odmor": 0, "ai": 0, "ses": 0, "kat": {"Dogodki": 42}, "kamp": {}}, {"d": "2026-12-02", "delo": 59, "odmor": 0, "ai": 0, "ses": 0, "kat": {"Dogodki": 59}, "kamp": {}}, {"d": "2026-12-03", "delo": 35, "odmor": 6, "ai": 16, "ses": 3, "kat": {"Vožnja": 4, "Administracija": 1, "AI SDR": 25, "Sestanek": 3, "Hostfulness": 6, "Kosilo": 3, "Kava": 3}, "kamp": {"Custom Scrape Slovenija": 1, "Custom Scrape Hrvaška": 14, "General Scrape UAE": 2, "Custom Scrape UAE": 2}}, {"d": "2026-12-04", "delo": 25, "odmor": 0, "ai": 11, "ses": 4, "kat": {"Vožnja": 4, "AI SDR": 10, "Sestanek": 4, "Hostfulness": 7, "Marketing": 2, "AI Content": 2}, "kamp": {"Custom Scrape Hrvaška": 5, "Custom Scrape Slovenija": 2}}, {"d": "2026-12-07", "delo": 35, "odmor": 9, "ai": 17, "ses": 8, "kat": {"Vožnja": 4, "AI SDR": 17, "Nepredvideno": 1, "Kava": 7, "Administracija": 3, "Kosilo": 2, "Sestanek": 8, "Planiranje outreach kampanj": 4, "Hostfulness": 2}, "kamp": {"General Scrape UAE": 3, "Custom Scrape UAE": 2, "Custom Scrape Hrvaška": 2, "Custom Scrape Slovenija": 1}}, {"d": "2026-12-08", "delo": 31, "odmor": 4, "ai": 11, "ses": 0, "kat": {"Vožnja": 4, "AI SDR": 26, "Kosilo": 2, "Planiranje outreach kampanj": 2, "Kava": 2, "Administracija": 1, "Hostfulness": 2}, "kamp": {"Custom Scrape Hrvaška": 2, "General Scrape UAE": 6, "Custom Scrape Slovenija": 3, "Custom Scrape UAE": 8}}, {"d": "2026-12-09", "delo": 39, "odmor": 5, "ai": 18, "ses": 0, "kat": {"Vožnja": 4, "AI SDR": 24, "Kava": 3, "Administracija": 2, "Kosilo": 2, "Planiranje outreach kampanj": 8, "Hostfulness": 4, "Nepredvideno": 1}, "kamp": {"General Scrape UAE": 1, "Custom Scrape Slovenija": 3, "Custom Scrape UAE": 1}}], "kat": [["AI SDR", "ai-sdr", false], ["Hostfulness", "hostfulness", false], ["Sestanek", "sestanek", false], ["Dogodki", "dogodki", false], ["Marketing", "marketing", false], ["Planiranje outreach kampanj", "planiranje-outreach-kampanj", false], ["Administracija", "administracija", false], ["AI Content", "ai-content", false], ["Nepredvideno", "nepredvideno", false], ["Vožnja", "voznja", true], ["Kava", "kava", true], ["Kosilo", "kosilo", true]]}</script>
@@ -455,7 +457,7 @@
     poRedu(s.kat).forEach(function (k) { if (!ODM[k] && (!top || s.kat[k] > s.kat[top])) top = k; });
     return tile("Delo skupaj", traj(s.delo), n === 1 ? "brez vožnje, kosila in kave" : n + " " + dni(n) + ", povprečno " + hm(povp) + " na dan") +
       tile("Največ časa", top || "brez", top ? traj(s.kat[top]) + ", " + pct(s.kat[top], s.delo) + " dela" : "") +
-      tile("Sestanki", s.ses ? traj(s.ses) : "brez", pct(s.ses, s.delo) + " dela") +
+      tile("Od tega sestanki", s.ses ? traj(s.ses) : "brez", pct(s.ses, s.delo) + " dela") +
       tile("Z AI", pct(s.ai, s.delo), traj(s.ai) + " dela s pomočjo AI");
   }
   function stolpci(sel) {
@@ -491,13 +493,26 @@
         (100 * s.kamp[x] / max).toFixed(1) + '%"></span></span><span class="kp-time">' + esc(traj(s.kamp[x])) + "</span></li>";
     }).join("") + "</ul>";
   }
-  function cipi(sel) {
-    sw.innerHTML = sel.map(function (x) {
-      var on = x.d === st.dan;
-      return '<button type="button" role="tab" class="chip" id="tab-' + x.d + '" data-d="' + x.d + '" aria-selected="' + on +
-        '" aria-controls="d-' + x.d + '" tabindex="' + (on ? 0 : -1) + '"><span class="chip-dn">' + tden(x.d) +
-        '</span><span class="chip-d">' + dsl(x.d) + '</span><span class="chip-t">' + esc(kratko(x.delo)) + "</span></button>";
+  // Trak "Po dnevih" kaze vse dni porocila, ne samo izbranega obdobja (Matjaz 9. 12.: "moznost iti nazaj tudi po
+  // ostalih tednih, ne glede na to, da je zgoraj izbran samo en teden"). Dnevi zunaj obdobja so bledejsi, teden loci crta.
+  function cipi(v) {
+    var prej = null;
+    sw.innerHTML = DNI.map(function (x) {
+      var on = x.d === st.dan, p = deli(x.d);
+      var pon = Math.floor(Date.UTC(p[0], p[1] - 1, p[2]) / 864e5 + 3) / 7 | 0;
+      var loc = prej !== null && pon !== prej ? '<span class="sw-sep" aria-hidden="true"></span>' : "";
+      prej = pon;
+      return loc + '<button type="button" role="tab" class="chip' + (v[x.d] ? "" : " chip-izven") + '" id="tab-' + x.d +
+        '" data-d="' + x.d + '" aria-selected="' + on + '" aria-controls="d-' + x.d + '" tabindex="' + (on ? 0 : -1) +
+        '" title="' + esc(tden(x.d) + " " + dsl(x.d, true) + (v[x.d] ? "" : ", zunaj izbranega obdobja")) + '"><span class="chip-dn">' +
+        tden(x.d) + '</span><span class="chip-d">' + dsl(x.d) + '</span><span class="chip-t">' + esc(kratko(x.delo)) + "</span></button>";
     }).join("");
+  }
+  function vsiDnevi() { return DNI.map(function (x) { return x.d; }); }
+  function vObdobje() {
+    // ob spremembi obdobja zgoraj skoci na zadnji dan novega obdobja (kot prej); listanje spodaj obdobja ne spremeni
+    var sel = izbrani();
+    if (sel.length && !sel.some(function (x) { return x.d === st.dan; })) st.dan = sel[sel.length - 1].d;
   }
   function videnCip() {
     var c = $("tab-" + st.dan);
@@ -520,7 +535,7 @@
   }
   function izris() {
     var sel = izbrani();
-    if (sel.length && !sel.some(function (x) { return x.d === st.dan; })) st.dan = sel[sel.length - 1].d;
+    if (vsiDnevi().indexOf(st.dan) < 0) st.dan = sel.length ? sel[sel.length - 1].d : MAX;
     var s = vsota(sel), n = sel.length;
     fOd.value = st.od; fDo.value = st.do;
     document.querySelectorAll(".pill").forEach(function (b) {
@@ -530,7 +545,6 @@
       ", " + n + " " + dni(n) + " z vpisi";
     $("ob-vsebina").hidden = !n;
     $("prazno").hidden = !!n;
-    $("switch").hidden = !n;
     if (n) {
       $("tiles").innerHTML = ploscice(s, n);
       $("po-dnevih").innerHTML = stolpci(sel);
@@ -538,17 +552,17 @@
       $("po-kamp").innerHTML = kampanje(s);
       tesno();
     }
-    cipi(sel);
     var v = {};
     sel.forEach(function (x) { v[x.d] = 1; });
+    cipi(v);
     document.querySelectorAll(".day").forEach(function (c) {
       var k = c.getAttribute("data-d");
-      c.hidden = !(n && k === st.dan);
+      c.hidden = k !== st.dan;
       c.classList.toggle("izven", !v[k]);
     });
-    var i = sel.map(function (x) { return x.d; }).indexOf(st.dan);
+    var vsi = vsiDnevi(), i = vsi.indexOf(st.dan);
     bPrev.disabled = i <= 0;
-    bNext.disabled = i < 0 || i >= n - 1;
+    bNext.disabled = i < 0 || i >= vsi.length - 1;
     videnCip();
   }
   function zapisi() {
@@ -573,8 +587,8 @@
     if (fokus) { var ch = $("tab-" + d); if (ch) ch.focus({ preventScroll: true }); }
   }
   function korak(smer, fokus) {
-    var sel = izbrani().map(function (x) { return x.d; }), i = sel.indexOf(st.dan) + smer;
-    if (i >= 0 && i < sel.length) izberi(sel[i], fokus);
+    var vsi = vsiDnevi(), i = vsi.indexOf(st.dan) + smer;
+    if (i >= 0 && i < vsi.length) izberi(vsi[i], fokus);
   }
 
   (function () {
@@ -588,17 +602,17 @@
   })();
 
   fOd.min = fDo.min = MIN; fOd.max = fDo.max = MAX;
-  fOd.addEventListener("change", function () { st.od = fOd.value || MIN; popravi(); izris(); zapisi(); });
-  fDo.addEventListener("change", function () { st.do = fDo.value || MAX; popravi(); izris(); zapisi(); });
+  fOd.addEventListener("change", function () { st.od = fOd.value || MIN; popravi(); vObdobje(); izris(); zapisi(); });
+  fDo.addEventListener("change", function () { st.do = fDo.value || MAX; popravi(); vObdobje(); izris(); zapisi(); });
   document.querySelectorAll(".pill").forEach(function (b) {
-    b.addEventListener("click", function () { st.od = b.getAttribute("data-od"); st.do = b.getAttribute("data-do"); popravi(); izris(); zapisi(); });
+    b.addEventListener("click", function () { st.od = b.getAttribute("data-od"); st.do = b.getAttribute("data-do"); popravi(); vObdobje(); izris(); zapisi(); });
   });
   sw.addEventListener("click", function (ev) {
     var b = ev.target.closest(".chip");
     if (b) izberi(b.getAttribute("data-d"), false);
   });
   sw.addEventListener("keydown", function (ev) {
-    var sel = izbrani().map(function (x) { return x.d; });
+    var sel = vsiDnevi();
     if (ev.key === "ArrowRight") { ev.preventDefault(); korak(1, true); }
     else if (ev.key === "ArrowLeft") { ev.preventDefault(); korak(-1, true); }
     else if (ev.key === "Home" && sel.length) { ev.preventDefault(); izberi(sel[0], true); }
