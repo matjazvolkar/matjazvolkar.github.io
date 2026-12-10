@@ -105,6 +105,10 @@ def zgradi(pod: dict, vred: dict, test=None) -> str:
                 )
             vrste.append("    </div>")
             visine.append("minmax(0, 1fr)")
+    # Velikost stevilk (v enotah u): 4.9 do 10 vrstic kanalov; ce je vrstic vec, se zmanjsa, da se celice ne
+    # prelijejo (10. 12. 2026: AI SDR razdeljen na mail, LinkedIn in kanal neznan, 12 vrstic; preverba shot.py).
+    vrstic = sum(len(s["kanali"]) for s in skupine)
+    stevilke_u = min(4.9, round(52 / vrstic, 2)) if vrstic else 4.9
     stran = PREDLOGA
     # Ozadje: fotografija pod 70 % crno plastjo (Matjaz 5. 11. 2026); brez nje ostane navy preliv.
     ozadje = pod.get("ozadje")
@@ -119,6 +123,7 @@ def zgradi(pod: dict, vred: dict, test=None) -> str:
         "@@OPOMBA@@": e(pod.get("opomba") or ""),
         "@@LOGO@@": LOGO_SVG,
         "@@STOLPCEV@@": str(stolpcev),
+        "@@STEVILKE_U@@": f"{stevilke_u:g}",
         "@@VRSTICE@@": " ".join(visine),
         "@@TABELA@@": "\n".join(vrste),
     }
@@ -223,7 +228,7 @@ PREDLOGA = """<!doctype html>
   .cell { justify-content: flex-end; }
   .figure {
     font-weight: 700; font-variant-numeric: tabular-nums lining-nums;
-    font-size: calc(var(--u) * 4.9); line-height: 1; letter-spacing: -0.015em;
+    font-size: calc(var(--u) * @@STEVILKE_U@@); line-height: 1; letter-spacing: -0.015em;
     color: var(--text); white-space: nowrap;
   }
   /* Demos Booked v oranzni (brand orange, Matjaz 5. 11. 2026): glava stolpca in stevilke */
