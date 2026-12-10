@@ -1,10 +1,10 @@
 {
- "osvezeno": "2026-12-10T19:08:32+00:00",
+ "osvezeno": "2026-12-10T19:14:30+00:00",
  "od": "2026-04-13",
  "vrednosti": {
   "ai_sdr_mail": {
-   "demos_booked": 12,
-   "ae_follow_up": 7,
+   "demos_booked": 13,
+   "ae_follow_up": 8,
    "wins": 0,
    "opens": 119,
    "reads": 87,
@@ -37,8 +37,8 @@
    "clicks": 2
   },
   "ai_sdr_neznan": {
-   "demos_booked": 1,
-   "ae_follow_up": 1,
+   "demos_booked": 0,
+   "ae_follow_up": 0,
    "wins": 0,
    "opens": 31,
    "reads": 28,
