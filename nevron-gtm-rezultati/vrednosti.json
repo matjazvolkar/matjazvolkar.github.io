@@ -1,13 +1,13 @@
 {
- "osvezeno": "2026-12-13T15:05:04+00:00",
+ "osvezeno": "2026-12-14T05:05:04+00:00",
  "od": "2026-04-13",
  "vrednosti": {
   "ai_sdr_mail": {
    "demos_booked": 13,
    "ae_follow_up": 8,
    "wins": 0,
-   "opens": 124,
-   "reads": 91,
+   "opens": 125,
+   "reads": 93,
    "clicks": 8
   },
   "sdr_followup_klici": {
@@ -32,16 +32,16 @@
    "demos_booked": 3,
    "ae_follow_up": 3,
    "wins": 0,
-   "opens": 10,
+   "opens": 9,
    "reads": 3,
-   "clicks": 2
+   "clicks": 1
   },
   "ai_sdr_neznan": {
    "demos_booked": 0,
    "ae_follow_up": 0,
    "wins": 0,
-   "opens": 32,
-   "reads": 28,
+   "opens": 28,
+   "reads": 24,
    "clicks": 0
   },
   "sdr_hladni_klici": {
@@ -62,8 +62,8 @@
   }
  },
  "hub": {
-  "hub_osvezen": "2026-12-13T14:54:57.510541+00:00",
-  "hub_poslanih": 775
+  "hub_osvezen": "2026-12-14T04:56:11.978724+00:00",
+  "hub_poslanih": 637
  },
  "nerazvrsceni": 0
 }
