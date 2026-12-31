@@ -1,0 +1,91 @@
+name: objava
+run-name: objava
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "41 * * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write
+
+concurrency:
+  group: objava
+  cancel-in-progress: false
+
+jobs:
+  objava:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: https://matjazvolkar.github.io/
+    steps:
+      - name: vir
+        uses: actions/checkout@v5
+        with:
+          repository: matjazvolkar/kazalo-vir
+          ssh-key: ${{ secrets.KLJUC_VIR }}
+          path: vir
+          persist-credentials: false
+
+      - name: dodatek
+        uses: actions/checkout@v5
+        with:
+          repository: matjazvolkar/dodatek-vir
+          ref: master
+          ssh-key: ${{ secrets.KLJUC_DODATEK }}
+          path: dodatek
+          persist-credentials: false
+
+      - name: sprememba
+        id: s
+        run: |
+          zdaj="$(git -C vir rev-parse HEAD) $(git -C dodatek rev-parse HEAD)"
+          prej="$(curl -fsS https://matjazvolkar.github.io/_v.txt 2>/dev/null | tr -d '\n' || true)"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$zdaj" = "$prej" ]; then
+            echo "objavi=ne" >> "$GITHUB_OUTPUT"; echo "brez sprememb"
+          else
+            echo "objavi=da" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: node
+        if: steps.s.outputs.objavi == 'da'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: gradnja
+        if: steps.s.outputs.objavi == 'da'
+        env:
+          GESLO: ${{ secrets.GESLO }}
+          SOL: ${{ secrets.SOL }}
+        run: |
+          npm i -g staticrypt@3.5.4 >/dev/null 2>&1
+          python3 vir/.objava/zgradi.py --vir vir --dodatek dodatek --izhod _site
+          tar --dereference --hard-dereference -cf "$RUNNER_TEMP/artifact.tar" -C _site .
+
+      - name: paket
+        id: paket
+        if: steps.s.outputs.objavi == 'da'
+        uses: actions/upload-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
+
+      - name: objava
+        if: steps.s.outputs.objavi == 'da'
+        uses: actions/deploy-pages@v4
+
+      - name: pospravi
+        if: always() && steps.paket.outputs.artifact-id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/${{ steps.paket.outputs.artifact-id }}" >/dev/null 2>&1 || true
